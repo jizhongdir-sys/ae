@@ -26,6 +26,7 @@
 
 - [2026-12-21 建实验环境](logs/2026-12-21.md)
 - [2026-12-22 最小字符设备驱动](logs/2026-12-22.md)
+- [2026-12-23 加载测试](logs/2026-12-23.md)
 
 ## 26 周总览
 
@@ -68,7 +69,7 @@
 |---|---|---|---|
 | 12/21 | 周一 | [x] 建实验环境：Windows 主机上装 VMware Workstation 或 VirtualBox，新建 Ubuntu 22.04 虚拟机（4 核、8G 内存、60G 磁盘，勾选嵌套虚拟化），装 `build-essential git linux-headers-$(uname -r)`。10 分钟回顾、85 分钟安装、20 分钟记录版本、5 分钟提交。 | 虚拟机里 `uname -r` 有输出，`ls /lib/modules/$(uname -r)/build` 非空 |
 | 12/22 | 周二 | [x] 新建 `~/lab/krnl` 并 `git init`；写一个最小的字符设备驱动（`alloc_chrdev_region`、`cdev_add`、file_operations），构建文件就叫 `Makefile`；注意 `unregister_chrdev_region` 的设备号要与分配时配对（用 `MKDEV(major, 0)`）；`make`。 | 目录里出现 `.ko`；`modinfo` 能读到许可证 |
-| 12/23 | 周三 | [ ] 加载测试：`sudo insmod krnl.ko`，`cat /proc/devices` 找到设备名，`dmesg \| tail`；`sudo rmmod krnl`，再查一遍 `/proc/devices` 和 `dmesg`。 | 日志里有加载和卸载两段内核输出，没有 WARNING 或 Oops |
+| 12/23 | 周三 | [x] 加载测试：`sudo insmod krnl.ko`，`cat /proc/devices` 找到设备名，`dmesg \| tail`；`sudo rmmod krnl`，再查一遍 `/proc/devices` 和 `dmesg`。 | 日志里有加载和卸载两段内核输出，没有 WARNING 或 Oops |
 | 12/24 | 周四 | [ ] 模块参数与日志：加两个 `module_param`（如 `limit`、`debug`），`pr_info` 打印参数值；用内核源码树里的 `scripts/checkpatch.pl -f` 检查并修掉报错（只需这一个文件）。 | 带参数 `insmod krnl.ko limit=5` 后 dmesg 显示 limit=5 |
 | 12/25 | 周五 | [ ] 文件操作：实现 `open/release/read/write`，`mknod` 建设备节点，写一个 20 行的用户态程序读写一次。 | 用户态程序打印出内核返回的内容 |
 | 12/26 | 周六 | [ ] debugfs 计数器：`debugfs_create_file` + `seq_file` 暴露 read、write 调用次数。 | `cat /sys/kernel/debug/krnl/stats` 输出两个计数 |
