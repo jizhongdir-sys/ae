@@ -30,6 +30,7 @@
 - [2026-12-24 模块参数](logs/2026-12-24.md)
 - [2026-12-25 文件操作](logs/2026-12-25.md)
 - [2026-12-26 debugfs 计数器](logs/2026-12-26.md)
+- [2026-12-27 第 1 周收尾](logs/2026-12-27.md)
 
 ## 26 周总览
 
@@ -76,7 +77,7 @@
 | 12/24 | 周四 | [x] 模块参数与日志：加两个 `module_param`（如 `limit`、`debug`），`pr_info` 打印参数值；用内核源码树里的 `scripts/checkpatch.pl -f` 检查并修掉报错（只需这一个文件）。 | 带参数 `insmod krnl.ko limit=5` 后 dmesg 显示 limit=5 |
 | 12/25 | 周五 | [x] 文件操作：实现 `open/release/read/write`，`mknod` 建设备节点，写一个 20 行的用户态程序读写一次。 | 用户态程序打印出内核返回的内容 |
 | 12/26 | 周六 | [x] debugfs 计数器：`debugfs_create_file` + `seq_file` 暴露 read、write 调用次数。 | `cat /sys/kernel/debug/krnl/stats` 输出两个计数 |
-| 12/27 | 周日 | [ ] 周收尾：README 中英各一段；注释改成英文并只解释“为什么”；推到 GitHub 或 Gitee；在自己的学习清单里把对应 3 项标成完成。 | 仓库有 6 次以上提交；清单里 3 项标成完成 |
+| 12/27 | 周日 | [x] 周收尾：README 中英各一段；注释改成英文并只解释“为什么”；推到 GitHub 或 Gitee；在自己的学习清单里把对应 3 项标成完成。 | 仓库有 6 次以上提交；清单里 3 项标成完成 |
 
 ### 第 2 周（12/28 至 01/03）中断下半部 + 第一次 ftrace
 
