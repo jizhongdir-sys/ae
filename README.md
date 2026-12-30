@@ -33,6 +33,7 @@
 - [2026-12-27 第 1 周收尾](logs/2026-12-27.md)
 - [2026-12-28 tasklet](logs/2026-12-28.md)
 - [2026-12-29 工作队列](logs/2026-12-29.md)
+- [2026-12-30 定时器](logs/2026-12-30.md)
 
 ## 26 周总览
 
@@ -89,7 +90,7 @@
 |---|---|---|---|
 | 12/28 | 周一 | [x] tasklet：往字符设备写数据时调度 tasklet，打印时间戳和 `smp_processor_id()`。 | dmesg 里 tasklet 打印 `in_task()` 为 0 |
 | 12/29 | 周二 | [x] 改成工作队列：`INIT_WORK` + `schedule_work`，工作函数里 `msleep(100)`。 | 日志显示 `in_task()` 为 1，msleep 不报错 |
-| 12/30 | 周三 | [ ] 定时器：`timer_setup` 每 1 毫秒给 debugfs 计数加一，用 `ktime_get()` 记录间隔抖动。 | 10 秒计数在 9900–10100 之间，记下最大抖动 |
+| 12/30 | 周三 | [ ] 定时器：`timer_setup` 每 1 毫秒给 debugfs 计数加一，用 `ktime_get()` 记录间隔抖动。12/30 已做并测过，判据未达成：虚拟机的时钟中断迟到，环境改善后重测。 | 10 秒计数在 9900–10100 之间，记下最大抖动 |
 | 12/31 | 周四 | [ ] 软中断观测：对虚拟机 `ping -f` 20 秒，前后各读一次 `/proc/softirqs` 算 NET_RX 增量；读 `net/core/dev.c` 里 `napi_schedule` 附近 30 行。 | 日志里有 NET_RX 增量数字和 5 行源码笔记 |
 | 01/01 | 周五 | [ ] ★ 元旦轻任务：读 `kernel/irq/manage.c` 里 `IRQF_ONESHOT` 的处理分支，写 10 行笔记说明它的真实语义。 | 10 行笔记入库 |
 | 01/02 | 周六 | [ ] 第一次 ftrace：在 `/sys/kernel/debug/tracing` 开 `function_graph` 跟踪器，`set_ftrace_filter` 只留你的模块函数，触发一次写操作后导出 trace。 | 仓库里有一份 trace 文件 |
